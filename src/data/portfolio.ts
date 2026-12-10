@@ -5,7 +5,11 @@ export interface SkillCategory {
   items: string[];
 }
 
-export type ProjectCategory = 'Web & Full-Stack' | 'Blockchain' | 'Python & C';
+export type ProjectCategory =
+  | 'Web & Full-Stack'
+  | 'Web Application'
+  | 'Blockchain'
+  | 'Python & C';
 
 export type ProjectVisualMotif =
   | 'admission'
@@ -21,6 +25,7 @@ export interface ProjectItem {
   description: string;
   technologies: string[];
   techPlaceholder?: string;
+  liveDemoUrl?: string;
   githubUrl?: string;
   githubPlaceholder?: string;
   image?: string;
@@ -99,6 +104,16 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/dhanush07bk-coder/TaskFlow',
     image: '/src/assets/images/project_taskflow_1796216887968.jpg',
     imageAlt: 'TaskFlow dark-mode task management interface preview',
+  },
+  {
+    id: 'campus-voice',
+    title: 'Campus Voice',
+    category: 'Web Application',
+    context: 'Campus Community',
+    description:
+      'A campus-focused platform designed to provide students with a digital space to share their voices, express opinions, and engage with campus-related discussions.',
+    technologies: [],
+    liveDemoUrl: 'https://campus-voice-bay.vercel.app/',
   },
   {
     id: 'footycoach',

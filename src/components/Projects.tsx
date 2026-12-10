@@ -14,6 +14,7 @@ interface ProjectsProps {
 const CATEGORIES: Array<'All' | ProjectCategory> = [
   'All',
   'Web & Full-Stack',
+  'Web Application',
   'Blockchain',
   'Python & C',
 ];
@@ -217,17 +218,19 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                     </div>
 
                     {/* Unboxed Technology Stack or Editable Placeholder */}
-                    <div className="mt-5 pt-4 border-t border-white/[0.06]">
-                      {project.technologies.length > 0 ? (
-                        <p className="text-xs font-mono-tabular text-slate-400 leading-relaxed">
-                          {project.technologies.join(' · ')}
-                        </p>
-                      ) : (
-                        <p className="text-xs font-mono-tabular text-slate-500 leading-relaxed">
-                          {project.techPlaceholder}
-                        </p>
-                      )}
-                    </div>
+                    {(project.technologies.length > 0 || project.techPlaceholder) && (
+                      <div className="mt-5 pt-4 border-t border-white/[0.06]">
+                        {project.technologies.length > 0 ? (
+                          <p className="text-xs font-mono-tabular text-slate-400 leading-relaxed">
+                            {project.technologies.join(' · ')}
+                          </p>
+                        ) : (
+                          <p className="text-xs font-mono-tabular text-slate-500 leading-relaxed">
+                            {project.techPlaceholder}
+                          </p>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -242,6 +245,18 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </button>
 
+                  {project.liveDemoUrl && (
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-200 bg-white/[0.04] hover:bg-[#38B98A] hover:text-[#101418] border border-white/[0.1] hover:border-[#38B98A] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38B98A]"
+                    >
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
+
                   {project.githubUrl ? (
                     <a
                       href={project.githubUrl}
@@ -252,11 +267,11 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                       <FolderGit2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>GitHub</span>
                     </a>
-                  ) : (
+                  ) : !project.liveDemoUrl ? (
                     <span className="text-xs text-slate-500 whitespace-nowrap truncate">
                       Repo link pending
                     </span>
-                  )}
+                  ) : null}
                 </div>
               </article>
             );

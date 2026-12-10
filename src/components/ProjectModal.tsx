@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { FolderGit2, X } from 'lucide-react';
+import { ArrowUpRight, FolderGit2, X } from 'lucide-react';
 import { ProjectItem } from '../data/portfolio';
 import { ProjectVisualGraphic } from './Projects';
 
@@ -88,21 +88,35 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </p>
 
           {/* Tech Stack */}
-          <div className="mt-6 pt-6 border-t border-white/[0.08]">
-            <h4 className="text-sm font-semibold text-white mb-2">Technologies</h4>
-            {project.technologies.length > 0 ? (
-              <p className="text-sm font-mono-tabular text-slate-300">
-                {project.technologies.join(' · ')}
-              </p>
-            ) : (
-              <p className="text-sm font-mono-tabular text-slate-400">
-                {project.techPlaceholder}
-              </p>
-            )}
-          </div>
+          {(project.technologies.length > 0 || project.techPlaceholder) && (
+            <div className="mt-6 pt-6 border-t border-white/[0.08]">
+              <h4 className="text-sm font-semibold text-white mb-2">Technologies</h4>
+              {project.technologies.length > 0 ? (
+                <p className="text-sm font-mono-tabular text-slate-300">
+                  {project.technologies.join(' · ')}
+                </p>
+              ) : (
+                <p className="text-sm font-mono-tabular text-slate-400">
+                  {project.techPlaceholder}
+                </p>
+              )}
+            </div>
+          )}
 
           {/* Footer Actions */}
           <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+            {project.liveDemoUrl && (
+              <a
+                href={project.liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#101418] bg-[#38B98A] hover:bg-[#46c998] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38B98A]"
+              >
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Live Demo</span>
+              </a>
+            )}
+
             {project.githubUrl ? (
               <a
                 href={project.githubUrl}
@@ -113,11 +127,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <FolderGit2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>View on GitHub</span>
               </a>
-            ) : (
+            ) : !project.liveDemoUrl ? (
               <span className="text-sm text-slate-400">
                 Repository URL not listed ({project.githubPlaceholder ?? 'editable in src/data/portfolio.ts'}).
               </span>
-            )}
+            ) : null}
 
             <button
               type="button"
